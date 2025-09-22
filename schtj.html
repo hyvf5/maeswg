@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منتدى أصدقائي الحقيقيين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #1a1a2e;
+            --primary: #16213e;
+            --secondary: #0f3460;
+            --accent: #e94560;
+            --light: #f0f5f9;
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --success: #4CAF50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(15, 52, 96, 0.85);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .main-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background: rgba(26, 26, 46, 0.7);
+            padding: 20px;
+            border-left: 1px solid var(--secondary);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .online-users {
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-title {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .user-list {
+            list-style: none;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .user-list li {
+            padding: 8px 10px;
+            margin-bottom: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .user-list li::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+        
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(26, 26, 46, 0.4);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message {
+            max-width: 70%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .message.received {
+            background: rgba(15, 52, 96, 0.7);
+            align-self: flex-start;
+            border-right: 3px solid var(--accent);
+        }
+        
+        .message.sent {
+            background: rgba(233, 69, 96, 0.2);
+            align-self: flex-end;
+            border-left: 3px solid var(--gold);
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .message-content {
+            margin-bottom: 5px;
+        }
+        
+        .message-img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+        
+        .message-audio {
+            margin-top: 8px;
+            width: 100%;
+        }
+        
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input input, .chat-input button {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+        }
+        
+        .chat-input input:focus {
+            outline: 2px solid var(--accent);
+        }
+        
+        .chat-input button {
+            background: var(--accent);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .chat-input button:hover {
+            background: #ff6b81;
+        }
+        
+        .upload-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .upload-btn {
+            padding: 8px 15px;
+            background: rgba(15, 52, 96, 0.7);
+            border: 1px solid var(--secondary);
+            border-radius: 5px;
+            color: var(--light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        
+        .upload-btn:hover {
+            background: rgba(233, 69, 96, 0.2);
+        }
+        
+        .login-section {
+            background: rgba(26, 26, 46, 0.8);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+            border: 2px solid var(--gold);
+        }
+        
+        .login-title {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            text-align: right;
+        }
+        
+        .form-group label {
+            color: var(--gold);
+        }
+        
+        .form-group input {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--secondary);
+            border-radius: 5px;
+            color: var(--light);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .login-btn {
+            background: linear-gradient(to right, var(--accent), #ff6b81);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            background: linear-gradient(to right, #ff6b81, var(--accent));
+        }
+        
+        .admin-panel {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(26, 26, 46, 0.6);
+            border-radius: 8px;
+            border: 1px solid var(--gold);
+        }
+        
+        .admin-title {
+            color: var(--gold);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .admin-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .admin-btn {
+            padding: 8px 15px;
+            background: rgba(15, 52, 96, 0.7);
+            border: 1px solid var(--secondary);
+            border-radius: 5px;
+            color: var(--light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .admin-btn:hover {
+            background: rgba(233, 69, 96, 0.2);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: rgba(240, 245, 249, 0.7);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(233, 69, 96, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-left: none;
+                border-bottom: 1px solid var(--secondary);
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+        }
+
+        .github-info {
+            background: rgba(26, 26, 46, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            max-width: 500px;
+            text-align: center;
+            border: 2px solid var(--gold);
+        }
+
+        .github-info h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .github-info ol {
+            text-align: right;
+            margin-right: 20px;
+            margin-bottom: 15px;
+        }
+
+        .github-info li {
+            margin-bottom: 8px;
+        }
+
+        .github-btn {
+            background: linear-gradient(to right, #333, #555);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container hidden" id="main-app">
+        <header>
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+                <h1>منتدى أصدقائي الحقيقيين</h1>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">م</div>
+                <span id="username-display">مستخدم</span>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="online-users">
+                    <h3 class="sidebar-title"><i class="fas fa-users"></i> المتصلون الآن</h3>
+                    <ul class="user-list" id="users-list">
+                        <li>أحمد</li>
+                        <li>محمد</li>
+                        <li>فاطمة</li>
+                    </ul>
+                </div>
+                
+                <div class="upload-buttons">
+                    <button class="upload-btn" id="upload-image">
+                        <i class="fas fa-image"></i> رفع صورة
+                    </button>
+                    <button class="upload-btn" id="upload-audio">
+                        <i class="fas fa-microphone"></i> رفع صوت
+                    </button>
+                </div>
+                
+                <div class="admin-panel">
+                    <h3 class="admin-title"><i class="fas fa-crown"></i> لوحة التحكم</h3>
+                    <div class="admin-controls">
+                        <button class="admin-btn" id="add-user">
+                            <i class="fas fa-user-plus"></i> إضافة عضو
+                        </button>
+                        <button class="admin-btn" id="remove-user">
+                            <i class="fas fa-user-times"></i> إزالة عضو
+                        </button>
+                        <button class="admin-btn" id="change-theme">
+                            <i class="fas fa-palette"></i> تغيير السمة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message received">
+                        <div class="message-header">
+                            <span>أحمد</span>
+                            <span>10:30</span>
+                        </div>
+                        <div class="message-content">
+                            مرحباً بالجميع! كيف حالكم؟
+                        </div>
+                    </div>
+                    
+                    <div class="message sent">
+                        <div class="message-header">
+                            <span>أنت</span>
+                            <span>10:32</span>
+                        </div>
+                        <div class="message-content">
+                            أهلاً أحمد!一切 بخير، كيف الحال؟
+                        </div>
+                    </div>
+                    
+                    <div class="message received">
+                        <div class="message-header">
+                            <span>فاطمة</span>
+                            <span>10:35</span>
+                        </div>
+                        <div class="message-content">
+                            شكراً لكم على الاستضافة الجميلة!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" placeholder="اكتب رسالتك هنا..." id="message-input">
+                    <button id="send-button"><i class="fas fa-paper-plane"></i> إرسال</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 منتدى أصدقائي الحقيقيين. جميع الحقوق محفوظة.</p>
+        </footer>
+    </div>
+
+    <div class="login-section" id="login-section">
+        <h2 class="login-title"><i class="fas fa-lock"></i> دخول المنتدى</h2>
+        <p>الرجاء إدخال بياناتك للدخول إلى المنتدى</p>
+        
+        <div class="login-form">
+            <div class="form-group">
+                <label for="username-input">اسم المستخدم:</label>
+                <input type="text" id="login-username" placeholder="أدخل اسمك">
+            </div>
+            
+            <div class="form-group">
+                <label for="password-input">كلمة المرور (اختياري):</label>
+                <input type="password" id="login-password" placeholder="كلمة المرور">
+            </div>
+            
+            <button class="login-btn" id="login-button">دخول إلى المنتدى</button>
+        </div>
+    </div>
+
+    <div class="github-info">
+        <h3><i class="fab fa-github"></i> كيفية رفع الموقع على GitHub</h3>
+        <ol>
+            <li>أنشئ حسابًا على GitHub إذا لم يكن لديك واحد</li>
+            <li>أنشئ مستودعًا جديدًا (New Repository)</li>
+            <li>احفظ هذا الكود في ملف index.html</li>
+            <li>ارفع الملف إلى المستودع</li>
+            <li>فعّل GitHub Pages في إعدادات المستودع</li>
+            <li>شارك الرابط مع أصدقائك</li>
+        </ol>
+        <a href="https://github.com" target="_blank" class="github-btn">الذهاب إلى GitHub</a>
+    </div>
+
+    <script>
+        // عناصر DOM
+        const loginSection = document.getElementById('login-section');
+        const mainApp = document.getElementById('main-app');
+        const loginButton = document.getElementById('login-button');
+        const loginUsername = document.getElementById('login-username');
+        const loginPassword = document.getElementById('login-password');
+        const messageInput = document.getElementById('message-input');
+        const sendButton = document.getElementById('send-button');
+        const chatMessages = document.getElementById('chat-messages');
+        const usernameDisplay = document.getElementById('username-display');
+        const userAvatar = document.getElementById('user-avatar');
+        const usersList = document.getElementById('users-list');
+        
+        // بيانات التخزين المحلي
+        let users = JSON.parse(localStorage.getItem('forumUsers')) || [];
+        let messages = JSON.parse(localStorage.getItem('forumMessages')) || [];
+        let currentUser = null;
+        
+        // تهيئة الواجهة
+        function init() {
+            // تحميل الرسائل المحفوظة
+            loadMessages();
+            
+            // تحميل المستخدمين
+            loadUsers();
+        }
+        
+        // تحميل الرسائل
+        function loadMessages() {
+            chatMessages.innerHTML = '';
+            
+            messages.forEach(msg => {
+                const messageElement = document.createElement('div');
+                messageElement.classList.add('message');
+                messageElement.classList.add(msg.sender === currentUser ? 'sent' : 'received');
+                
+                messageElement.innerHTML = `
+                    <div class="message-header">
+                        <span>${msg.sender}</span>
+                        <span>${msg.time}</span>
+                    </div>
+                    <div class="message-content">
+                        ${msg.content}
+                    </div>
+                `;
+                
+                chatMessages.appendChild(messageElement);
+            });
+            
+            // التمرير إلى الأسفل
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // تحميل المستخدمين
+        function loadUsers() {
+            usersList.innerHTML = '';
+            
+            users.forEach(user => {
+                const userElement = document.createElement('li');
+                userElement.textContent = user;
+                usersList.appendChild(userElement);
+            });
+        }
+        
+        // تسجيل الدخول
+        loginButton.addEventListener('click', function() {
+            const username = loginUsername.value.trim();
+            
+            if (username === '') {
+                alert('الرجاء إدخال اسم المستخدم');
+                return;
+            }
+            
+            // حفظ المستخدم إذا كان جديداً
+            if (!users.includes(username)) {
+                users.push(username);
+                localStorage.setItem('forumUsers', JSON.stringify(users));
+            }
+            
+            // تعيين المستخدم الحالي
+            currentUser = username;
+            
+            // تحديث الواجهة
+            usernameDisplay.textContent = username;
+            userAvatar.textContent = username[0];
+            
+            // إظهار التطبيق وإخفاء تسجيل الدخول
+            loginSection.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+            
+            // تحميل المحادثة
+            loadUsers();
+        });
+        
+        // إرسال رسالة
+        sendButton.addEventListener('click', sendMessage);
+        
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        function sendMessage() {
+            const content = messageInput.value.trim();
+            
+            if (content !== '') {
+                // إنشاء رسالة جديدة
+                const now = new Date();
+                const time = now.getHours() + ':' + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes();
+                
+                const newMessage = {
+                    sender: currentUser,
+                    content: content,
+                    time: time
+                };
+                
+                // إضافة الرسالة إلى القائمة
+                messages.push(newMessage);
+                
+                // حفظ الرسائل
+                localStorage.setItem('forumMessages', JSON.stringify(messages));
+                
+                // تحديث الواجهة
+                loadMessages();
+                
+                // مسح حقل الإدخال
+                messageInput.value = '';
+            }
+        }
+        
+        // محاكاة رفع الصور
+        document.getElementById('upload-image').addEventListener('click', function() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function() {
+                const file = input.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        // في تطبيق حقيقي، هنا نرفع الصورة إلى الخادم
+                        // لكننا في هذا المثال سنحفظها محلياً فقط
+                        const now = new Date();
+                        const time = now.getHours() + ':' + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes();
+                        
+                        const newMessage = {
+                            sender: currentUser,
+                            content: `<img src="${e.target.result}" class="message-img" alt="صورة مرسلة">`,
+                            time: time
+                        };
+                        
+                        messages.push(newMessage);
+                        localStorage.setItem('forumMessages', JSON.stringify(messages));
+                        loadMessages();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        });
+        
+        // محاكاة رفع الصوت
+        document.getElementById('upload-audio').addEventListener('click', function() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'audio/*';
+            input.onchange = function() {
+                const file = input.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const now = new Date();
+                        const time = now.getHours() + ':' + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes();
+                        
+                        const newMessage = {
+                            sender: currentUser,
+                            content: `مرفق صوتي: ${file.name}<audio controls class="message-audio"><source src="${e.target.result}" type="${file.type}"></audio>`,
+                            time: time
+                        };
+                        
+                        messages.push(newMessage);
+                        localStorage.setItem('forumMessages', JSON.stringify(messages));
+                        loadMessages();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        });
+        
+        // إدارة التحكم بالمستخدمين
+        document.getElementById('add-user').addEventListener('click', function() {
+            const newUsername = prompt('أدخل اسم العضو الجديد:');
+            if (newUsername && newUsername.trim() !== '') {
+                if (!users.includes(newUsername)) {
+                    users.push(newUsername);
+                    localStorage.setItem('forumUsers', JSON.stringify(users));
+                    loadUsers();
+                    alert('تمت إضافة العضو: ' + newUsername);
+                } else {
+                    alert('هذا المستخدم موجود بالفعل!');
+                }
+            }
+        });
+        
+        document.getElementById('remove-user').addEventListener('click', function() {
+            if (users.length > 1) {
+                const userToRemove = prompt('أدخل اسم العضو الذي تريد إزالته:');
+                if (userToRemove && users.includes(userToRemove)) {
+                    users = users.filter(user => user !== userToRemove);
+                    localStorage.setItem('forumUsers', JSON.stringify(users));
+                    loadUsers();
+                    alert('تمت إزالة العضو: ' + userToRemove);
+                } else {
+                    alert('لم يتم العثور على هذا المستخدم!');
+                }
+            } else {
+                alert('لا يمكن إزالة جميع الأعضاء!');
+            }
+        });
+        
+        document.getElementById('change-theme').addEventListener('click', function() {
+            const themes = [
+                { name: "أزرق-ذهبي", dark: "#1a1a2e", primary: "#16213e", accent: "#e94560" },
+                { name: "أخضر-فضي", dark: "#1e2a2c", primary: "#2d4b4f", accent: "#39b54a" },
+                { name: "بنفسجي-ذهبي", dark: "#2c1e3d", primary: "#4a2c6d", accent: "#ff9d00" }
+            ];
+            
+            const currentTheme = themes[0];
+            const nextTheme = themes[1];
+            
+            document.documentElement.style.setProperty('--primary-dark', nextTheme.dark);
+            document.documentElement.style.setProperty('--primary', nextTheme.primary);
+            document.documentElement.style.setProperty('--accent', nextTheme.accent);
+            
+            alert('تم تغيير السمة بنجاح!');
+        });
+        
+        // تهيئة التطبيق
+        init();
+    </script>
+</body>
+</html>
